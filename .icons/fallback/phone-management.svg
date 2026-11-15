@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Riley's Phone Manager</title>
+  <desc id="desc">An Android-inspired interwoven emblem with the Midori notch and a check mark.</desc>
+  <defs>
+    <linearGradient id="ink" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f9f5f1"/>
+      <stop offset="1" stop-color="#c9d6f4"/>
+    </linearGradient>
+  </defs>
+  <!-- Three open, overlapping loops leave the Midori notch visible. -->
+  <g fill="none" stroke="#151326" stroke-width="39" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 137 110 C 168 70 212 48 256 48 C 342 48 411 117 411 203 C 411 293 345 360 256 422"/>
+    <path d="M 135 178 C 74 201 47 256 62 317 C 80 391 153 438 234 421 C 310 405 356 351 392 274"/>
+    <path d="M 373 153 C 434 179 465 232 451 292 C 433 373 356 424 277 411 C 198 397 151 344 120 267"/>
+  </g>
+  <g fill="none" stroke="url(#ink)" stroke-width="25" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 137 110 C 168 70 212 48 256 48 C 342 48 411 117 411 203 C 411 293 345 360 256 422"/>
+    <path d="M 135 178 C 74 201 47 256 62 317 C 80 391 153 438 234 421 C 310 405 356 351 392 274"/>
+    <path d="M 373 153 C 434 179 465 232 451 292 C 433 373 356 424 277 411 C 198 397 151 344 120 267"/>
+  </g>
+  <!-- Android-inspired antennas and face, with the check at the center. -->
+  <g fill="none" stroke="#151326" stroke-width="24" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 190 168 L 175 142 M 322 168 L 337 142"/>
+    <path d="M 170 249 C 170 202 208 169 256 169 C 304 169 342 202 342 249"/>
+    <path d="M 209 271 L 243 305 L 309 233"/>
+  </g>
+  <g fill="none" stroke="url(#ink)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 190 168 L 175 142 M 322 168 L 337 142"/>
+    <path d="M 170 249 C 170 202 208 169 256 169 C 304 169 342 202 342 249"/>
+    <path d="M 209 271 L 243 305 L 309 233" stroke-width="17"/>
+  </g>
+  <g fill="#f8f4f2"><circle cx="216" cy="213" r="7"/><circle cx="296" cy="213" r="7"/></g>
+</svg>

@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Name=Riley's Phone Manager
+Comment=Manage Android phones and scrcpy virtual desktops
+Exec=@HOME@/.local/bin/phone
+Path=/tmp
+Terminal=true
+Icon=phone-management
+Categories=Utility;System;
+StartupNotify=true
+Actions=ControlPhone;
+
+[Desktop Action ControlPhone]
+Name=Control Phone
+Icon=phone-management
+Exec=@HOME@/.local/bin/phone screen

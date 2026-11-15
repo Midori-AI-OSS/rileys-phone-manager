@@ -1,0 +1,27 @@
+version = 1
+
+[[apps]]
+alias = "starrail"
+label = "Honkai: Star Rail"
+package_candidates = ["com.HoYoverse.hkrpgoversea"]
+optional = true
+system_ui_warning = true
+
+[[apps]]
+alias = "discord"
+label = "Discord"
+package_candidates = ["com.discord"]
+optional = true
+system_ui_warning = true
+
+[[apps]]
+alias = "games"
+label = "Google Play Games"
+package_candidates = ["com.google.android.play.games"]
+optional = true
+
+[[apps]]
+alias = "walmart"
+label = "Walmart"
+package_candidates = ["com.walmart.android"]
+optional = true
