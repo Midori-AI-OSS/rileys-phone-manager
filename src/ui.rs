@@ -749,7 +749,10 @@ impl TuiApp {
             ])
             .split(frame.area());
         let mut header = vec![Span::styled(
-            format!(" ✦ Riley's Phone Manager  •  {} ", self.device.display_name()),
+            format!(
+                " ✦ Riley's Phone Manager  •  {} ",
+                self.device.display_name()
+            ),
             Style::default().fg(UI_ACCENT).add_modifier(Modifier::BOLD),
         )];
         let highlighted_tab = if self.screen == Screen::Settings {
