@@ -816,12 +816,7 @@ mod tests {
                 .expect("Google Play Games entry")
                 .system_ui_warning
         );
-        assert!(
-            catalog
-                .apps
-                .iter()
-                .any(|app| app.alias == "chatgpt")
-        );
+        assert!(catalog.apps.iter().any(|app| app.alias == "chatgpt"));
     }
 
     #[test]
