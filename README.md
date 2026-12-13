@@ -22,6 +22,7 @@ phone screen|mirror           Mirror the physical/default display
 phone home                    Open the phone's HOME app in a virtual display
 phone starrail                Launch a configured app using its saved mode
 phone walmart                 Launch Walmart with its embedded app defaults
+phone chatgpt                 Launch ChatGPT with its embedded app defaults
 phone ?prefix                 Use scrcpy-compatible app-name matching
 phone --phone starrail        Launch an app on the physical display
 phone cleanup                 Clean up phone-managed virtual displays

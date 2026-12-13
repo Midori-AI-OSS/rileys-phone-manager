@@ -563,7 +563,7 @@ mod tests {
 
         let args = build_scrcpy_args(&request, None).expect("Walmart arguments");
 
-        assert!(args.iter().any(|arg| arg == "--new-display=900x1600/380"));
+        assert!(args.iter().any(|arg| arg == "--new-display=900x1600/300"));
         assert!(args.iter().any(|arg| arg == "--no-vd-system-decorations"));
         assert!(
             args.iter()

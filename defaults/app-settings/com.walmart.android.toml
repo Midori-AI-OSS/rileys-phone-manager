@@ -3,5 +3,5 @@ launch_mode = "start_as_program"
 [display]
 width = 900
 height = 1600
-dpi = 380
+dpi = 300
 oversize = true

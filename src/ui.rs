@@ -4517,11 +4517,11 @@ mod tests {
 
         assert_eq!(app.effective_settings().display.width, 900);
         assert_eq!(app.effective_settings().display.height, 1600);
-        assert_eq!(app.effective_settings().display.dpi, 380);
+        assert_eq!(app.effective_settings().display.dpi, 300);
         let choices = app.setting_choices(SettingRow::Dpi);
         assert_eq!(choices[0], SettingChoice::UseGlobal);
         assert_eq!(choices[1], SettingChoice::UseAppDefault);
-        assert!(choices.contains(&SettingChoice::Dpi(380)));
+        assert!(choices.contains(&SettingChoice::Dpi(300)));
         assert_eq!(app.current_setting_choice_index(SettingRow::Dpi), 1);
 
         app.apply_setting_choice(SettingRow::Dpi, SettingChoice::UseGlobal, &mut terminal)
@@ -4541,7 +4541,7 @@ mod tests {
             .expect("load Walmart settings");
         assert_eq!(overrides.display.dpi, None);
         assert!(!overrides.use_global.contains(&AppSettingKey::Dpi));
-        assert_eq!(app.effective_settings().display.dpi, 380);
+        assert_eq!(app.effective_settings().display.dpi, 300);
         assert!(!app.app_setting_is_custom(SettingRow::Dpi));
     }
 
