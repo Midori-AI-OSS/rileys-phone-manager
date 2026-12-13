@@ -3672,6 +3672,12 @@ mod tests {
     use super::*;
 
     fn test_app() -> TuiApp {
+        static NEXT_STORE: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+        let store_index = NEXT_STORE.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+        let store_root = std::env::temp_dir().join(format!(
+            "phone-ui-test-config-{}-{store_index}",
+            std::process::id()
+        ));
         let device = Device {
             serial: "test-device".to_owned(),
             state: "device".to_owned(),
@@ -3682,7 +3688,7 @@ mod tests {
         };
         let mut app = TuiApp::new(
             device,
-            ConfigStore::new(std::path::PathBuf::from("/tmp/phone-ui-test-config")),
+            ConfigStore::new(store_root),
             Config::default(),
             crate::config::builtins().expect("embedded catalog"),
         );
