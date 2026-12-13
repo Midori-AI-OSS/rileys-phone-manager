@@ -25,3 +25,9 @@ alias = "walmart"
 label = "Walmart"
 package_candidates = ["com.walmart.android"]
 optional = true
+
+[[apps]]
+alias = "chatgpt"
+label = "ChatGPT"
+package_candidates = ["com.openai.chatgpt"]
+optional = true

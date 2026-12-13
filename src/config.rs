@@ -795,10 +795,10 @@ mod tests {
     use super::*;
 
     #[test]
-    fn defaults_parse_and_include_four_optional_apps() {
+    fn defaults_parse_and_include_five_optional_apps() {
         let catalog = builtins().expect("embedded defaults parse");
         assert_eq!(catalog.version, 1);
-        assert_eq!(catalog.apps.len(), 4);
+        assert_eq!(catalog.apps.len(), 5);
         assert!(catalog.apps.iter().all(|app| app.optional));
         assert!(
             catalog
@@ -816,6 +816,7 @@ mod tests {
                 .expect("Google Play Games entry")
                 .system_ui_warning
         );
+        assert!(catalog.apps.iter().any(|app| app.alias == "chatgpt"));
     }
 
     #[test]
@@ -835,9 +836,30 @@ mod tests {
         assert_eq!(profile.launch_mode, Some(LaunchMode::StartAsProgram));
         assert_eq!(profile.display.width, Some(900));
         assert_eq!(profile.display.height, Some(1600));
-        assert_eq!(profile.display.dpi, Some(380));
+        assert_eq!(profile.display.dpi, Some(300));
         assert_eq!(profile.display.oversize, Some(true));
         assert_eq!(profile.scrcpy.max_fps, None);
+    }
+
+    #[test]
+    fn embedded_chatgpt_profile_is_keyed_by_package_id() {
+        let catalog = builtins().expect("embedded app defaults parse");
+        let chatgpt = catalog
+            .apps
+            .iter()
+            .find(|app| app.alias == "chatgpt")
+            .expect("ChatGPT alias");
+        assert_eq!(chatgpt.package_candidates, ["com.openai.chatgpt"]);
+
+        let profile = catalog
+            .app_settings
+            .get("com.openai.chatgpt")
+            .expect("embedded ChatGPT profile");
+        assert_eq!(profile.launch_mode, Some(LaunchMode::StartAsProgram));
+        assert_eq!(profile.display.width, Some(900));
+        assert_eq!(profile.display.height, Some(1600));
+        assert_eq!(profile.display.dpi, Some(300));
+        assert_eq!(profile.display.oversize, Some(true));
     }
 
     #[test]

@@ -1,6 +1,6 @@
 [package]
 name = "rileys-phone-manager"
-version = "0.1.17"
+version = "0.1.18"
 edition = "2024"
 rust-version = "1.97"
 description = "Riley's Phone Manager: an Android phone manager and scrcpy desktop launcher"
