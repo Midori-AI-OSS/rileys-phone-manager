@@ -795,10 +795,10 @@ mod tests {
     use super::*;
 
     #[test]
-    fn defaults_parse_and_include_four_optional_apps() {
+    fn defaults_parse_and_include_five_optional_apps() {
         let catalog = builtins().expect("embedded defaults parse");
         assert_eq!(catalog.version, 1);
-        assert_eq!(catalog.apps.len(), 4);
+        assert_eq!(catalog.apps.len(), 5);
         assert!(catalog.apps.iter().all(|app| app.optional));
         assert!(
             catalog
@@ -815,6 +815,12 @@ mod tests {
                 .find(|app| app.alias == "games")
                 .expect("Google Play Games entry")
                 .system_ui_warning
+        );
+        assert!(
+            catalog
+                .apps
+                .iter()
+                .any(|app| app.alias == "chatgpt")
         );
     }
 
