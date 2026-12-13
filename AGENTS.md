@@ -20,7 +20,14 @@ documentation-only changes:
    task in `Cargo.toml`. Planning-only and read-only work do not change the
    version.
 2. Commit all changes for the task in this repository before validation.
-3. Run `./sync.sh --test` and require it to pass.
+3. If Docker is available in the current environment, run `./sync.sh --test`
+   and require it to pass. If Docker is missing or cannot run in the current
+   sandbox, use the system or sandbox's existing Rust toolchain instead. Run
+   `bash -n sync.sh`, `cargo fmt --all -- --check`,
+   `cargo clippy --all-targets --all-features -- -D warnings`, and
+   `cargo test --all-features`. All checks must pass. Report the toolchain
+   version, results, and that the Docker-backed check did not run. Do not
+   install a container runtime or mount a host Docker socket for validation.
 4. If installation is authorized, run `./sync.sh` to rebuild, retest, and
    install.
 
